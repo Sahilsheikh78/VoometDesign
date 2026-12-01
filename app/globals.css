@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-bodoni: 'Bodoni Moda', Georgia, serif;
+  --font-pinyon: 'Pinyon Script', cursive;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #1a1614;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: #ffffff;
+  color: #1a1614;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Luxury Editorial Headings - optical sizing locked to 10 for rich, visible hairline strokes */
+.font-editorial,
+.font-bodoni {
+  font-family: var(--font-bodoni);
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 10;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.02em;
+}
+
+h1.font-bodoni,
+h2.font-bodoni,
+h3.font-bodoni,
+h4.font-bodoni {
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 10;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calligraphic Flourish Swashes */
+.swash {
+  font-family: var(--font-pinyon);
+  font-weight: 400;
+  display: inline-block;
+  font-style: normal;
+  text-transform: none !important;
+  line-height: 0.8;
+  vertical-align: baseline;
+}
+
+/* Header Grid Lines */
+.header-divider-v {
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  height: 100%;
+}
+
+.header-divider-h {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+  width: 100%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #f4efe8;
+}
+::-webkit-scrollbar-thumb {
+  background: #c2b8ad;
+}
+
+/* Infinite Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Underline link with arrow */
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.editorial-link:hover {
+  opacity: 0.7;
+}
