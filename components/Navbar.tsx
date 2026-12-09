@@ -14,9 +14,16 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
+    const getScrollTop = () =>
+      Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        document.body.scrollTop || 0
+      );
+
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 20);
+      const currentScrollY = getScrollTop();
+      setScrolled(currentScrollY > 40);
 
       // Keep navbar visible if mobile drawer is open
       if (isOpen) {
@@ -25,36 +32,47 @@ export default function Navbar() {
         return;
       }
 
-      // Always show at top of page
+      // Always show at top of page (inside Hero)
       if (currentScrollY <= 50) {
         setVisible(true);
       } else if (currentScrollY > lastScrollYRef.current + 6) {
-        // Scrolling down (page going down) -> hide navbar
+        // Scrolling down (page moving up) -> hide navbar cleanly
         setVisible(false);
       } else if (currentScrollY < lastScrollYRef.current - 6) {
-        // Scrolling up (page going up) -> reveal navbar
+        // Scrolling up -> reveal navbar with solid dark backdrop
         setVisible(true);
       }
 
       lastScrollYRef.current = currentScrollY;
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    document.body.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.body.removeEventListener("scroll", handleScroll);
+    };
   }, [isOpen]);
 
   useEffect(() => {
     setIsOpen(false);
     setVisible(true);
+    setScrolled(false);
+    lastScrollYRef.current = 0;
   }, [pathname]);
 
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
-          visible ? "translate-y-0" : "-translate-y-full"
+          visible
+            ? "translate-y-0 opacity-100"
+            : "-translate-y-full opacity-0 pointer-events-none"
         } ${
-          scrolled ? "bg-[#14110f]/95 backdrop-blur-md shadow-sm" : "bg-transparent"
+          scrolled
+            ? "bg-[#14110f]/95 backdrop-blur-md shadow-md"
+            : "bg-transparent"
         }`}
       >
         {/* Slender, crisp luxury navbar with exact 48px height matching mockup */}
@@ -229,8 +247,19 @@ export default function Navbar() {
                 </a>
               </div>
 
-              <div className="text-[11px] text-[#8c8277] font-normal tracking-wide">
-                hello@voometdesign.com · +91 XXXXX XXXXX
+              <div className="text-[11px] text-[#8c8277] font-normal tracking-wide flex flex-wrap items-center gap-x-2 gap-y-1">
+                <a href="mailto:business@voometdesign.com" className="hover:text-white transition-colors">
+                  business@voometdesign.com
+                </a>
+                <span>&middot;</span>
+                <a
+                  href="https://wa.me/919845014279"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  +91 98450 14279
+                </a>
               </div>
             </div>
           </motion.div>

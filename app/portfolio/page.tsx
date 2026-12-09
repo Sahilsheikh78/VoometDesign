@@ -6,128 +6,89 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroSlideshow, { HeroSlideImage } from "@/components/HeroSlideshow";
+import { portfolioProjects, ProjectItem } from "@/data/portfolioProjects";
 
-interface ProjectItem {
-  id: string;
-  title: string;
-  category: "HOTELS" | "RESIDENTIAL" | "COMMERCIAL" | "EDUCATION";
-  location: string;
-  image: string;
-  offset: boolean;
-  description: string;
-}
-
-const projects: ProjectItem[] = [
+const PORTFOLIO_HERO_IMAGES: HeroSlideImage[] = [
   {
-    id: "01",
-    title: "DINING LOUNGE",
-    category: "HOTELS",
-    location: "Hotels · Bengaluru",
-    image: "/images/port-item-1.jpg",
-    offset: false,
-    description:
-      "Sculptural linen banquettes and distressed wood tables anchored in warm textured lime plaster.",
+    src: "/Work/commercial/11.webp",
+    alt: "Voomet Design Commercial Interiors",
   },
   {
-    id: "02",
-    title: "SCULPTED BEDROOM",
-    category: "RESIDENTIAL",
-    location: "Residential · Bengaluru",
-    image: "/images/port-item-2.jpg",
-    offset: true,
-    description:
-      "Curvilinear timber headboard feature embracing panoramic forest canopy horizons.",
+    src: "/Work/projects/sapphire-hotel-suite/01.jpg",
+    alt: "Voomet Design Hospitality Suites",
   },
   {
-    id: "03",
-    title: "ARCHED RETREAT",
-    category: "COMMERCIAL",
-    location: "Commercial · Bengaluru",
-    image: "/images/port-item-3.jpg",
-    offset: false,
-    description:
-      "Monolithic arches, limestone water features, and tranquil ambient illumination.",
+    src: "/Work/resedential/r11.webp",
+    alt: "Voomet Design Residential Interiors",
   },
   {
-    id: "04",
-    title: "QUIET CORNER",
-    category: "RESIDENTIAL",
-    location: "Residential · Bengaluru",
-    image: "/images/port-item-4.jpg",
-    offset: true,
-    description:
-      "Sheer linen drapery diffusing morning sun across raw sandstone accents.",
-  },
-  {
-    id: "05",
-    title: "TEXTURE STUDY",
-    category: "COMMERCIAL",
-    location: "Commercial · Bengaluru",
-    image: "/images/port-item-5.jpg",
-    offset: false,
-    description:
-      "Tactile exploration of organic river stone and rough-hewn raw linen textiles.",
-  },
-  {
-    id: "06",
-    title: "LIGHT STUDY",
-    category: "EDUCATION",
-    location: "Education · Bengaluru",
-    image: "/images/port-item-6.jpg",
-    offset: true,
-    description:
-      "Architectural fenestration study capturing rhythmic shadow geometries across plaster walls.",
-  },
-  {
-    id: "07",
-    title: "LOUNGE NOOK",
-    category: "RESIDENTIAL",
-    location: "Residential · Bengaluru",
-    image: "/images/port-item-7.jpg",
-    offset: false,
-    description:
-      "Cozy hearth fireside gathering space with tactile organic seating.",
-  },
-  {
-    id: "08",
-    title: "DINING DETAIL",
-    category: "HOTELS",
-    location: "Hotels · Bengaluru",
-    image: "/images/port-item-8.jpg",
-    offset: true,
-    description:
-      "Woven jute pendant lights casting warm dappled silhouettes over banquet tables.",
+    src: "/Work/education/e1.webp",
+    alt: "Voomet Design Education Campuses",
   },
 ];
 
 export default function PortfolioPage() {
   const [selectedFilter, setSelectedFilter] = useState<string>("ALL");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState<number>(0);
+
+  const openProject = (project: ProjectItem) => {
+    setSelectedProject(project);
+    setActiveGalleryIndex(0);
+  };
+
+  const activeGallery = selectedProject
+    ? selectedProject.gallery && selectedProject.gallery.length > 0
+      ? selectedProject.gallery
+      : [selectedProject.image]
+    : [];
+
+  const counts = {
+    ALL: portfolioProjects.length,
+    HOTELS: portfolioProjects.filter((p) => p.category === "HOTELS").length,
+    RESIDENTIAL: portfolioProjects.filter((p) => p.category === "RESIDENTIAL").length,
+    COMMERCIAL: portfolioProjects.filter((p) => p.category === "COMMERCIAL").length,
+    EDUCATION: portfolioProjects.filter((p) => p.category === "EDUCATION").length,
+  };
 
   const filteredProjects =
     selectedFilter === "ALL"
-      ? projects
-      : projects.filter((p) => p.category === selectedFilter);
+      ? portfolioProjects
+      : portfolioProjects.filter((p) => p.category === selectedFilter);
 
   const col1Projects = filteredProjects.filter((_, idx) => idx % 2 === 0);
   const col2Projects = filteredProjects.filter((_, idx) => idx % 2 === 1);
 
+  const selectedIndex = selectedProject
+    ? filteredProjects.findIndex((p) => p.id === selectedProject.id)
+    : -1;
+
+  const handleModalPrev = () => {
+    if (selectedIndex < 0) return;
+    const prevIdx = (selectedIndex - 1 + filteredProjects.length) % filteredProjects.length;
+    openProject(filteredProjects[prevIdx]);
+  };
+
+  const handleModalNext = () => {
+    if (selectedIndex < 0) return;
+    const nextIdx = (selectedIndex + 1) % filteredProjects.length;
+    openProject(filteredProjects[nextIdx]);
+  };
+
   return (
-    <main className="min-h-screen bg-white text-[#1a1614] overflow-x-hidden selection:bg-[#1a1614] selection:text-white">
+    <main className="min-h-screen bg-white text-[#1a1614] overflow-x-clip selection:bg-[#1a1614] selection:text-white">
       <Navbar />
 
       {/* HERO SECTION */}
       <section className="relative w-full h-screen h-[100dvh] min-h-[580px] max-h-[960px] bg-[#14110f] text-white flex flex-col justify-between pt-16 sm:pt-20 pb-8 sm:pb-12 lg:justify-end lg:pt-0 lg:pb-20 px-6 sm:px-10 lg:px-14 xl:px-16 overflow-hidden border-b border-white/10">
-        {/* Background Image: Cleaned Pure Image with no baked-in Figma text */}
+        {/* Background Real Studio Project Slideshow */}
         <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/hero-clean.jpg"
-            alt="Portfolio Voomet Design"
-            fill
-            priority
-            className="object-cover object-center brightness-[0.42] contrast-[1.08]"
+          <HeroSlideshow
+            images={PORTFOLIO_HERO_IMAGES}
+            imageClassName="brightness-[0.42] contrast-[1.08]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#14110f]/90 via-[#14110f]/30 to-[#14110f]/60" />
+          <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#14110f]/90 via-[#14110f]/35 to-[#14110f]/60" />
         </div>
 
         <div className="relative z-10 w-full max-w-[1720px] mx-auto flex-1 flex flex-col justify-between lg:justify-end">
@@ -152,9 +113,10 @@ export default function PortfolioPage() {
 
           {/* Body Paragraph on Bottom matching reference */}
           <div className="shrink-0">
-            <p className="text-xs sm:text-[13px] text-[#f4efe8] max-w-[340px] font-normal leading-relaxed drop-shadow-sm md:text-right">
-              A selection of interiors across hotels, homes, offices and
-              schools, designed and built by the Voomet Design team.
+            <p className="text-xs sm:text-[13px] text-[#f4efe8] max-w-[360px] font-normal leading-relaxed drop-shadow-sm md:text-right">
+              Turnkey interiors, custom furniture, and fenestration across
+              hospitality, residential, education, and commercial spaces — crafted
+              in Bangalore since 2010.
             </p>
           </div>
         </div>
@@ -163,11 +125,13 @@ export default function PortfolioPage() {
       {/* FILTER TABS (Matching exact mobile mockup with Showing all and 08 projects on top) */}
       <section className="w-full bg-white border-b border-[#e8e2d8]">
         <div className="w-full max-w-[1720px] mx-auto pt-8 sm:pt-16 pb-4 sm:pb-6 px-6 sm:px-10 lg:px-12 xl:px-16">
-          {/* Top Info Row matching Figma: Showing all | 08 projects */}
+          {/* Top Info Row matching Figma: Showing all | total projects */}
           <div className="flex items-center justify-between text-xs text-[#786f66] font-normal mb-4 sm:mb-6">
             <span>
               {selectedFilter === "ALL"
                 ? "Showing all"
+                : selectedFilter === "HOTELS"
+                ? "Showing hospitality"
                 : `Showing ${selectedFilter.toLowerCase()}`}
             </span>
             <span className="font-mono text-[#4a423b]">
@@ -181,11 +145,11 @@ export default function PortfolioPage() {
           {/* Filter Tabs Row */}
           <div className="flex items-center gap-6 sm:gap-8 lg:gap-10 text-[11px] sm:text-xs font-medium tracking-[0.18em] sm:tracking-[0.2em] uppercase overflow-x-auto scrollbar-none pb-1 sm:pb-0 -mx-6 px-6 sm:mx-0 sm:px-0">
             {[
-              { label: "ALL (08)", val: "ALL" },
-              { label: "HOTELS", val: "HOTELS" },
-              { label: "RESIDENTIAL", val: "RESIDENTIAL" },
-              { label: "COMMERCIAL", val: "COMMERCIAL" },
-              { label: "EDUCATION", val: "EDUCATION" },
+              { label: `ALL (${counts.ALL})`, val: "ALL" },
+              { label: `HOSPITALITY (${counts.HOTELS})`, val: "HOTELS" },
+              { label: `RESIDENTIAL (${counts.RESIDENTIAL})`, val: "RESIDENTIAL" },
+              { label: `EDUCATION (${counts.EDUCATION})`, val: "EDUCATION" },
+              { label: `COMMERCIAL (${counts.COMMERCIAL})`, val: "COMMERCIAL" },
             ].map((tab) => (
               <button
                 key={tab.val}
@@ -213,22 +177,29 @@ export default function PortfolioPage() {
               {col1Projects.map((project) => (
                 <div
                   key={project.id}
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() => openProject(project)}
                   className="group cursor-pointer flex flex-col"
                 >
                   <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
-                    <Image
+                    <img
                       src={project.image}
                       alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="50vw"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
+                    {project.gallery && project.gallery.length > 1 && (
+                      <span className="absolute bottom-2.5 left-2.5 bg-[#1c1815]/85 backdrop-blur-sm text-white text-[9px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
+                        {project.gallery.length} Photos
+                      </span>
+                    )}
                   </div>
                   <div className="flex justify-between items-baseline mt-2.5 sm:mt-3 text-[#786f66]">
                     <span className="font-mono text-xs">{project.id}</span>
                     <span className="text-xs capitalize font-normal">
-                      {project.category.charAt(0) + project.category.slice(1).toLowerCase()}
+                      {project.category === "HOTELS"
+                        ? "Hospitality"
+                        : project.category.charAt(0) + project.category.slice(1).toLowerCase()}
                     </span>
                   </div>
                   <h3 className="font-bodoni font-normal text-base sm:text-lg uppercase tracking-wider text-[#1c1815] mt-1 leading-snug">
@@ -243,22 +214,29 @@ export default function PortfolioPage() {
               {col2Projects.map((project) => (
                 <div
                   key={project.id}
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() => openProject(project)}
                   className="group cursor-pointer flex flex-col"
                 >
                   <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
-                    <Image
+                    <img
                       src={project.image}
                       alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="50vw"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
+                    {project.gallery && project.gallery.length > 1 && (
+                      <span className="absolute bottom-2.5 left-2.5 bg-[#1c1815]/85 backdrop-blur-sm text-white text-[9px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
+                        {project.gallery.length} Photos
+                      </span>
+                    )}
                   </div>
                   <div className="flex justify-between items-baseline mt-2.5 sm:mt-3 text-[#786f66]">
                     <span className="font-mono text-xs">{project.id}</span>
                     <span className="text-xs capitalize font-normal">
-                      {project.category.charAt(0) + project.category.slice(1).toLowerCase()}
+                      {project.category === "HOTELS"
+                        ? "Hospitality"
+                        : project.category.charAt(0) + project.category.slice(1).toLowerCase()}
                     </span>
                   </div>
                   <h3 className="font-bodoni font-normal text-base sm:text-lg uppercase tracking-wider text-[#1c1815] mt-1 leading-snug">
@@ -270,48 +248,44 @@ export default function PortfolioPage() {
           </div>
 
           {/* Desktop 4-column layout (Locked) */}
-          <motion.div
-            layout
-            className="hidden lg:grid lg:grid-cols-4 gap-8 items-start"
-          >
-            <AnimatePresence>
-              {filteredProjects.map((project) => (
-                <motion.div
-                  layout
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  key={project.id}
-                  onClick={() => setSelectedProject(project)}
-                  className={`group cursor-pointer flex flex-col transition-transform duration-500 ${
-                    project.offset ? "lg:mt-10 xl:mt-12" : ""
-                  }`}
-                >
-                  <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      sizes="25vw"
-                    />
-                  </div>
-
-                  <div className="flex justify-between items-baseline mt-4">
-                    <h3 className="font-bodoni font-medium text-lg uppercase tracking-wider text-[#1c1815] group-hover:text-[#5c5248] transition-colors">
-                      {project.title}
-                    </h3>
-                    <span className="text-xs font-mono font-medium text-[#4a423b]">
-                      {project.id}
+          <div className="hidden lg:grid lg:grid-cols-4 gap-8 items-start">
+            {filteredProjects.map((project, index) => (
+              <div
+                key={project.id}
+                onClick={() => openProject(project)}
+                className={`group cursor-pointer flex flex-col transition-transform duration-500 ${
+                  index % 2 === 1 ? "lg:mt-10 xl:mt-12" : ""
+                }`}
+              >
+                <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {project.gallery && project.gallery.length > 1 && (
+                    <span className="absolute bottom-3 left-3 bg-[#1c1815]/85 backdrop-blur-sm text-white text-[10px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
+                      {project.gallery.length} Photos
                     </span>
-                  </div>
-                  <p className="text-xs text-[#786f66] font-normal mt-0.5">
-                    {project.location}
-                  </p>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                  )}
+                </div>
+
+                <div className="flex justify-between items-baseline mt-4">
+                  <h3 className="font-bodoni font-medium text-lg uppercase tracking-wider text-[#1c1815] group-hover:text-[#5c5248] transition-colors">
+                    {project.title}
+                  </h3>
+                  <span className="text-xs font-mono font-medium text-[#4a423b]">
+                    {project.id}
+                  </span>
+                </div>
+                <p className="text-xs text-[#786f66] font-normal mt-0.5">
+                  {project.location}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -340,21 +314,70 @@ export default function PortfolioPage() {
                 &times;
               </button>
 
-              <div className="relative aspect-[16/10] w-full mb-4 sm:mb-6 overflow-hidden">
-                <Image
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  fill
-                  className="object-cover"
+              <div className="relative aspect-[16/10] w-full mb-3 sm:mb-4 overflow-hidden bg-[#f5f2eb] group">
+                <img
+                  src={activeGallery[activeGalleryIndex] || selectedProject.image}
+                  alt={`${selectedProject.title} view ${activeGalleryIndex + 1}`}
+                  className="w-full h-full object-contain"
                 />
+                {activeGallery.length > 1 && (
+                  <>
+                    <button
+                      onClick={() =>
+                        setActiveGalleryIndex(
+                          (activeGalleryIndex - 1 + activeGallery.length) % activeGallery.length
+                        )
+                      }
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-[#1c1815] flex items-center justify-center shadow hover:bg-[#1c1815] hover:text-white transition-colors"
+                      aria-label="Previous Image"
+                    >
+                      &larr;
+                    </button>
+                    <button
+                      onClick={() =>
+                        setActiveGalleryIndex((activeGalleryIndex + 1) % activeGallery.length)
+                      }
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-[#1c1815] flex items-center justify-center shadow hover:bg-[#1c1815] hover:text-white transition-colors"
+                      aria-label="Next Image"
+                    >
+                      &rarr;
+                    </button>
+                    <span className="absolute bottom-3 right-3 bg-[#1c1815]/85 text-white text-[10px] font-mono px-2.5 py-1">
+                      {activeGalleryIndex + 1} / {activeGallery.length}
+                    </span>
+                  </>
+                )}
               </div>
+
+              {/* Project Multi-Photo Thumbnails */}
+              {activeGallery.length > 1 && (
+                <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-4 scrollbar-none">
+                  {activeGallery.map((imgSrc, i) => (
+                    <button
+                      key={imgSrc}
+                      onClick={() => setActiveGalleryIndex(i)}
+                      className={`relative w-16 h-12 shrink-0 overflow-hidden border transition-all ${
+                        activeGalleryIndex === i
+                          ? "border-[#1c1815] ring-1 ring-[#1c1815] opacity-100"
+                          : "border-[#e8e2d8] opacity-60 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={imgSrc}
+                        alt={`${selectedProject.title} thumb ${i + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
 
               <div className="flex justify-between items-baseline mb-2">
                 <h3 className="font-bodoni font-semibold text-xl sm:text-2xl md:text-3xl uppercase tracking-wider">
                   {selectedProject.title}
                 </h3>
                 <span className="text-xs sm:text-sm font-mono font-semibold text-[#38302a]">
-                  {selectedProject.id} / 08
+                  {selectedIndex + 1} / {filteredProjects.length}
                 </span>
               </div>
               <p className="text-xs font-medium text-[#423932] mb-3 sm:mb-4">
@@ -364,13 +387,32 @@ export default function PortfolioPage() {
                 {selectedProject.description}
               </p>
 
-              <Link
-                href="/contact"
-                className="editorial-link font-semibold text-[#1a1614] pb-1 border-b border-[#1a1614] text-xs sm:text-sm"
-              >
-                <span>INQUIRE ABOUT THIS PROJECT</span>
-                <span className="ml-4 sm:ml-8">&rarr;</span>
-              </Link>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <Link
+                  href="/contact"
+                  className="editorial-link font-semibold text-[#1a1614] pb-1 border-b border-[#1a1614] text-xs sm:text-sm"
+                >
+                  <span>INQUIRE ABOUT THIS PROJECT</span>
+                  <span className="ml-4 sm:ml-8">&rarr;</span>
+                </Link>
+
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={handleModalPrev}
+                    className="w-9 h-9 rounded-full border border-[#d0c5b7] text-[#1a1614] flex items-center justify-center hover:bg-[#1a1614] hover:text-white transition-colors"
+                    aria-label="Previous Project"
+                  >
+                    &larr;
+                  </button>
+                  <button
+                    onClick={handleModalNext}
+                    className="w-9 h-9 rounded-full bg-[#d0c5b7] text-[#1a1614] flex items-center justify-center hover:bg-[#1a1614] hover:text-white transition-colors"
+                    aria-label="Next Project"
+                  >
+                    &rarr;
+                  </button>
+                </div>
+              </div>
             </motion.div>
           </motion.div>
         )}
@@ -391,8 +433,9 @@ export default function PortfolioPage() {
           IND?
         </h2>
         <p className="text-xs sm:text-[13px] text-[#2e2621] font-normal max-w-md mx-auto mb-8 sm:mb-10">
-          Tell us about your space and your plans. We'll guide you through the
-          next steps with care and intention.
+          Planning a hospitality, residential, education, or commercial space?
+          Talk to our Bangalore team about turnkey interiors, custom furniture,
+          or fenestration systems.
         </p>
         <Link
           href="/contact"

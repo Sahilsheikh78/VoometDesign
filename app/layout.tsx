@@ -4,9 +4,9 @@ import CustomCursor from "@/components/CustomCursor";
 import GsapScrollProvider from "@/components/GsapScrollProvider";
 
 export const metadata: Metadata = {
-  title: "VOOMET Design | Boutique Interior & Fenestration Studio",
+  title: "Voomet Design | Turnkey Interior Design & Fenestration Studio · Bangalore",
   description:
-    "Voomet Design is a boutique interior design studio creating light-filled, emotionally resonant spaces with purpose and depth.",
+    "Established in 2010, Voomet Design is a Bangalore-based turnkey interior design and fenestration studio delivering residential, hospitality, education, and commercial interiors with Aluminium & uPVC systems, façade glazing, and custom furniture.",
   icons: {
     icon: "/logo/logo-dark.png",
   },

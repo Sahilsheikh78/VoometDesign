@@ -5,55 +5,73 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroSlideshow, { HeroSlideImage } from "@/components/HeroSlideshow";
+
+const CONTACT_HERO_IMAGES: HeroSlideImage[] = [
+  {
+    src: "/Work/projects/raghu-hospitality/01.jpg",
+    alt: "Contact Voomet Design",
+  },
+  {
+    src: "/Work/projects/rosetta-option/03.jpg",
+    alt: "Voomet Design Warm Architectural Suite",
+  },
+  {
+    src: "/Work/projects/golden-orchid/06.jpg",
+    alt: "Voomet Design Bay Lounge Interiors",
+  },
+  {
+    src: "/Work/projects/rosetta-hotel/05.jpg",
+    alt: "Voomet Design Custom Millwork",
+  },
+];
 
 export default function ContactPage() {
-  const [selectedType, setSelectedType] = useState<string>("Hotel");
+  const [selectedType, setSelectedType] = useState<string>("Hospitality");
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
     {
-      q: "HOW DO WE START A PROJECT?",
-      a: "Send us a message with a few details. We'll set up a call to understand your space, goals and budget.",
+      q: "HOW LONG DOES A RESIDENTIAL PROJECT TAKE?",
+      a: "Residential turnkey projects are typically completed in around 45 days, managed end-to-end by a single Voomet Design team from design through handover.",
     },
     {
       q: "DO YOU HANDLE DESIGN AND EXECUTION?",
-      a: "Yes. Our team takes a project from first sketch to final handover, so one team is accountable throughout.",
+      a: "Yes. Established in 2010, our team manages architecture interiors, custom furniture manufacturing, and site supervision under one roof.",
     },
     {
-      q: "WHICH SPACES DO YOU WORK ON?",
-      a: "Hotels, residential, commercial and education spaces, mainly across Bengaluru.",
+      q: "WHICH SECTORS DO YOU WORK ON?",
+      a: "We deliver turnkey solutions across Hospitality, Residential, Education, and Commercial spaces across Bangalore and pan-India.",
     },
     {
-      q: "CAN YOU HELP WITH WINDOWS AND FAÇADES?",
-      a: "Yes, together with our associate company Altech Enterprises, planned alongside the interiors.",
+      q: "DO YOU OFFER ALUMINIUM, UPVC & FAÇADE GLAZING?",
+      a: "Yes. Together with associate company Altech Enterprises, we engineer Aluminium Systems, uPVC Systems, and Façade Glazing planned directly with your interiors.",
     },
   ];
 
   const projectTypes = [
-    "Hotel",
+    "Hospitality",
     "Residential",
-    "Commercial",
     "Education",
-    "Fenestration",
+    "Commercial",
+    "Aluminium / uPVC / Façade",
+    "Custom Furniture",
   ];
 
   return (
-    <main className="min-h-screen bg-white text-[#1a1614] overflow-x-hidden selection:bg-[#1a1614] selection:text-white">
+    <main className="min-h-screen bg-white text-[#1a1614] overflow-x-clip selection:bg-[#1a1614] selection:text-white">
       <Navbar />
 
       {/* HERO SECTION */}
       <section className="relative w-full h-screen min-h-[600px] max-h-[960px] bg-[#1a1410] text-white flex flex-col justify-end pb-14 sm:pb-16 lg:pb-20 px-6 sm:px-10 lg:px-14 xl:px-16 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/hero-clean.jpg"
-            alt="Contact Voomet Design"
-            fill
-            priority
-            className="object-cover object-center brightness-[0.70] contrast-[1.02]"
+          <HeroSlideshow
+            images={CONTACT_HERO_IMAGES}
+            imageClassName="brightness-[0.52] contrast-[1.04]"
           />
-          <div className="absolute inset-0 bg-[#140f0c]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#140f0c]/80 via-transparent to-[#140f0c]/40" />
+          <div className="absolute inset-0 z-10 pointer-events-none bg-[#140f0c]/45" />
+          <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#140f0c]/85 via-transparent to-[#140f0c]/45" />
         </div>
 
         <div className="relative z-10 w-full max-w-[1720px] mx-auto flex flex-col justify-end">
@@ -69,9 +87,10 @@ export default function ContactPage() {
               <span>OUCH.</span>
             </span>
           </h1>
-          <p className="text-xs sm:text-[13px] text-[#f4efe8] max-w-[360px] font-normal leading-relaxed mt-6 sm:mt-8 drop-shadow-sm">
-            Tell us about your space and your plans. We'll guide you through
-            the next steps with care and intention.
+          <p className="text-xs sm:text-[13px] text-[#f4efe8] max-w-[380px] font-normal leading-relaxed mt-6 sm:mt-8 drop-shadow-sm">
+            Tell us about your interior, custom furniture, or Aluminium, uPVC
+            &amp; Fa&ccedil;ade Glazing project. Our Bangalore studio handles every
+            step from design to execution.
           </p>
         </div>
       </section>
@@ -100,28 +119,30 @@ export default function ContactPage() {
 
               {/* Table */}
               <div className="border-t border-[#e8e2d8] divide-y divide-[#e8e2d8] text-xs">
-                <div className="py-5 flex justify-between items-baseline">
-                  <span className="text-[#786f66] font-medium uppercase tracking-wider">Studio</span>
-                  <span className="text-[#1c1815] font-medium uppercase tracking-wider">
-                    BENGALURU, KARNATAKA, INDIA
+                <div className="py-5 flex justify-between items-baseline gap-6">
+                  <span className="text-[#786f66] font-medium uppercase tracking-wider shrink-0">Studio</span>
+                  <span className="text-[#1c1815] font-medium uppercase tracking-wider text-right leading-relaxed max-w-[280px] sm:max-w-xs">
+                    5th Floor, Affinity Akash, Avalahalli Village, Yelahanka Hobli, Bangalore - 560064.
                   </span>
                 </div>
-                <div className="py-5 flex justify-between items-baseline">
-                  <span className="text-[#786f66] font-medium uppercase tracking-wider">Email</span>
+                <div className="py-5 flex justify-between items-baseline gap-6">
+                  <span className="text-[#786f66] font-medium uppercase tracking-wider shrink-0">Email</span>
                   <a
-                    href="mailto:hello@voometdesign.com"
-                    className="text-[#1c1815] font-medium uppercase tracking-wider hover:underline"
+                    href="mailto:business@voometdesign.com"
+                    className="text-[#1c1815] font-medium uppercase tracking-wider hover:underline text-right break-all sm:break-normal"
                   >
-                    HELLO@VOOMETDESIGN.COM
+                    BUSINESS@VOOMETDESIGN.COM
                   </a>
                 </div>
-                <div className="py-5 flex justify-between items-baseline">
-                  <span className="text-[#786f66] font-medium uppercase tracking-wider">Phone</span>
+                <div className="py-5 flex justify-between items-baseline gap-6">
+                  <span className="text-[#786f66] font-medium uppercase tracking-wider shrink-0">Phone</span>
                   <a
-                    href="tel:+91XXXXXXXXXX"
-                    className="text-[#1c1815] font-medium uppercase tracking-wider hover:underline"
+                    href="https://wa.me/919845014279"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#1c1815] font-medium uppercase tracking-wider hover:underline text-right"
                   >
-                    +91 XXXXX XXXXX
+                    +91 98450 14279
                   </a>
                 </div>
               </div>
@@ -185,11 +206,10 @@ export default function ContactPage() {
                           type="button"
                           key={type}
                           onClick={() => setSelectedType(type)}
-                          className={`text-xs px-5 py-2 rounded-full border transition-all font-medium ${
-                            selectedType === type
+                          className={`text-xs px-5 py-2 rounded-full border transition-all font-medium ${selectedType === type
                               ? "bg-[#1c1815] text-white border-[#1c1815]"
                               : "bg-transparent text-[#4a423b] border-[#cfc4b6] hover:border-[#1c1815]"
-                          }`}
+                            }`}
                         >
                           {type}
                         </button>
@@ -233,7 +253,7 @@ export default function ContactPage() {
         {/* Background architectural overlay */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/services-new-bg.jpg"
+            src="/Work/projects/rosetta-hotel/05.jpg"
             alt="Architectural Backdrop"
             fill
             className="object-cover object-center opacity-30"
@@ -256,15 +276,15 @@ export default function ContactPage() {
             <div className="bg-white text-[#1c1815] p-8 sm:p-10 flex flex-col justify-between min-h-[260px] shadow-sm group">
               <div>
                 <span className="text-xs text-[#786f66] font-medium block mb-6">Email</span>
-                <h3 className="font-bodoni font-medium text-lg sm:text-xl uppercase tracking-wider mb-2">
-                  HELLO@VOOMETDESIGN.COM
+                <h3 className="font-bodoni font-medium text-base sm:text-lg lg:text-xl uppercase tracking-wider mb-2 break-all sm:break-normal">
+                  BUSINESS@VOOMETDESIGN.COM
                 </h3>
                 <p className="text-xs text-[#5a524a] font-normal">
                   Write to us about your project.
                 </p>
               </div>
               <a
-                href="mailto:hello@voometdesign.com"
+                href="mailto:business@voometdesign.com"
                 className="text-lg text-[#1c1815] group-hover:text-black group-hover:translate-x-1 transition-all inline-block mt-6"
               >
                 &rarr;
@@ -274,16 +294,18 @@ export default function ContactPage() {
             {/* Card 2: Call */}
             <div className="bg-white text-[#1c1815] p-8 sm:p-10 flex flex-col justify-between min-h-[260px] shadow-sm group">
               <div>
-                <span className="text-xs text-[#786f66] font-medium block mb-6">Call</span>
+                <span className="text-xs text-[#786f66] font-medium block mb-6">Call / WhatsApp</span>
                 <h3 className="font-bodoni font-medium text-lg sm:text-xl uppercase tracking-wider mb-2">
-                  +91 XXXXX XXXXX
+                  +91 98450 14279
                 </h3>
                 <p className="text-xs text-[#5a524a] font-normal">
                   Speak with our team directly.
                 </p>
               </div>
               <a
-                href="tel:+91XXXXXXXXXX"
+                href="https://wa.me/919845014279"
+                target="_blank"
+                rel="noreferrer"
                 className="text-lg text-[#1c1815] group-hover:text-black group-hover:translate-x-1 transition-all inline-block mt-6"
               >
                 &rarr;
@@ -294,11 +316,11 @@ export default function ContactPage() {
             <div className="bg-white text-[#1c1815] p-8 sm:p-10 flex flex-col justify-between min-h-[260px] shadow-sm group">
               <div>
                 <span className="text-xs text-[#786f66] font-medium block mb-6">Visit</span>
-                <h3 className="font-bodoni font-medium text-lg sm:text-xl uppercase tracking-wider mb-2">
-                  BENGALURU, KARNATAKA
+                <h3 className="font-bodoni font-medium text-base sm:text-lg lg:text-xl uppercase tracking-wider mb-2 leading-snug">
+                  5TH FLOOR, AFFINITY AKASH
                 </h3>
-                <p className="text-xs text-[#5a524a] font-normal">
-                  Studio visits by appointment.
+                <p className="text-xs text-[#5a524a] font-normal leading-relaxed">
+                  Avalahalli Village, Yelahanka Hobli, Bangalore - 560064.
                 </p>
               </div>
               <span className="text-lg text-[#1c1815] group-hover:text-black group-hover:translate-x-1 transition-all inline-block mt-6">
@@ -341,9 +363,8 @@ export default function ContactPage() {
                       {faq.q}
                     </span>
                     <span
-                      className={`text-xl transition-transform duration-300 ${
-                        isOpen ? "rotate-90 text-[#1c1815]" : "text-[#786f66]"
-                      }`}
+                      className={`text-xl transition-transform duration-300 ${isOpen ? "rotate-90 text-[#1c1815]" : "text-[#786f66]"
+                        }`}
                     >
                       &rarr;
                     </span>

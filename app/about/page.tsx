@@ -5,24 +5,42 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroSlideshow, { HeroSlideImage } from "@/components/HeroSlideshow";
+import TrustedBrands from "@/components/TrustedBrands";
+
+const ABOUT_HERO_IMAGES: HeroSlideImage[] = [
+  {
+    src: "/Work/projects/raghu-hotel/01.jpg",
+    alt: "About Voomet Design Architectural Suite",
+  },
+  {
+    src: "/Work/projects/rosetta-hotel/01.jpg",
+    alt: "Voomet Design Rosewood Interior",
+  },
+  {
+    src: "/Work/resedential/r14.webp",
+    alt: "Voomet Design Residential Interiors",
+  },
+  {
+    src: "/Work/projects/golden-orchid-suite/01.jpg",
+    alt: "Voomet Design Bespoke Hospitality Suite",
+  },
+];
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white text-[#1a1614] overflow-x-hidden selection:bg-[#1a1614] selection:text-white">
+    <main className="min-h-screen bg-white text-[#1a1614] overflow-x-clip selection:bg-[#1a1614] selection:text-white">
       <Navbar />
 
       {/* HERO SECTION (Fits completely in a single 100vh viewport matching target reference) */}
       <section className="relative w-full h-screen h-[100dvh] min-h-[580px] max-h-[960px] bg-[#1c1714] text-white flex flex-col justify-between pt-16 sm:pt-20 pb-8 sm:pb-12 lg:justify-end lg:pt-0 lg:pb-20 px-6 sm:px-10 lg:px-14 xl:px-16 overflow-hidden">
-        {/* Clean background image without ghost text or baked-in navbar */}
+        {/* Real Voomet project hero background slideshow */}
         <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/hero-clean.jpg"
-            alt="About Voomet Design"
-            fill
-            priority
-            className="object-cover object-center"
+          <HeroSlideshow
+            images={ABOUT_HERO_IMAGES}
+            imageClassName="brightness-[0.62]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/35" />
+          <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/80 via-black/35 to-black/45" />
         </div>
 
         <div className="relative z-10 w-full max-w-[1440px] mx-auto flex-1 flex flex-col justify-between lg:justify-end">
@@ -57,9 +75,10 @@ export default function AboutPage() {
 
           {/* Body Paragraph pinned to bottom */}
           <div className="shrink-0">
-            <p className="text-xs sm:text-[13px] text-[#f4efe8] max-w-[310px] sm:max-w-[340px] font-normal leading-relaxed drop-shadow-sm">
-              Voomet Design is a Bengaluru-based interior design and fenestration
-              studio. We take every project from first sketch to final handover.
+            <p className="text-xs sm:text-[13px] text-[#f4efe8] max-w-[310px] sm:max-w-[360px] font-normal leading-relaxed drop-shadow-sm">
+              Established in 2010, Voomet Design is a Bangalore-based turnkey
+              interior design and fenestration studio — taking every space from
+              concept through execution.
             </p>
           </div>
         </div>
@@ -81,13 +100,13 @@ export default function AboutPage() {
 
           {/* Content: Left Slender Photo (~28% width) & Right Spacious Narrative + Metrics */}
           <div className="flex-1 flex flex-col lg:flex-row items-stretch justify-between min-h-0 gap-6 sm:gap-8 lg:gap-0 pb-2">
-            {/* Left Column: Slender Bedroom Photo */}
+            {/* Left Column: Slender Residential Portrait Photo */}
             <div className="w-full lg:w-[27.5%] shrink-0 relative h-[260px] sm:h-[340px] lg:h-auto min-h-0 overflow-hidden group shadow-sm bg-[#f5f2eb]">
               <Image
-                src="/images/about-bedroom-clean.jpg"
-                alt="Sculpted Bedroom Window"
+                src="/Work/resedential/r11.webp"
+                alt="Voomet Design Residential Living"
                 fill
-                className="object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 28vw"
                 priority
               />
@@ -98,50 +117,61 @@ export default function AboutPage() {
               {/* Top 2 Columns of Narrative */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 text-xs sm:text-[13px] text-[#2a2521] font-normal leading-relaxed pt-1">
                 <p>
-                  Voomet Design brings interior design and execution under one
-                  roof. From hotels and homes to offices and schools, we design
-                  spaces that work hard and feel effortless.
+                  Voomet Design is a Bangalore-based turnkey interior design and
+                  fenestration studio, delivering residential and hospitality
+                  interior solutions along with aluminium and façade systems and
+                  custom furniture.
                 </p>
                 <p>
-                  Alongside interiors, our fenestration work, done with
-                  associate partner Altech Enterprises, means windows, façades
-                  and light are planned from day one, not added at the end.
+                  Established in 2010, projects are managed end-to-end by a
+                  single dedicated team — from design through execution — with
+                  residential projects typically completed in around 45 days.
                 </p>
               </div>
 
               {/* Divider Line */}
               <div className="border-t border-[#e2dcd4] my-6 lg:my-8" />
 
-              {/* 3 Metrics: 04, 01, BLR */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-6 lg:gap-8 pb-1">
+              {/* 4 Metrics: 2010, 45, 04, 01 */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 lg:gap-8 pb-1">
                 <div>
-                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
+                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
+                    2010
+                  </span>
+                  <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
+                    Established in Bangalore,
+                    <br />
+                    interiors &amp; fenestration
+                  </p>
+                </div>
+                <div>
+                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
+                    45
+                  </span>
+                  <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
+                    Days typical turnkey
+                    <br />
+                    residential completion
+                  </p>
+                </div>
+                <div>
+                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
                     04
                   </span>
                   <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
-                    Sectors: hotel, residential,
+                    Sectors: hospitality, residential,
                     <br />
-                    commercial & education
+                    education &amp; commercial
                   </p>
                 </div>
                 <div>
-                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
+                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
                     01
                   </span>
                   <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
-                    Team, from first concept
+                    Single team from design
                     <br />
-                    to final handover
-                  </p>
-                </div>
-                <div>
-                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
-                    BLR
-                  </span>
-                  <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
-                    Studio based in Bengaluru
-                    <br />
-                    working across city
+                    through execution
                   </p>
                 </div>
               </div>
@@ -173,22 +203,22 @@ export default function AboutPage() {
               {
                 num: "01",
                 title: "LISTEN & BRIEF",
-                desc: "We start with your space, your goals and your budget, mapping needs before any drawing begins.",
+                desc: "We align on your space, budget, and timeline from day one — mapping interior architecture, custom furniture, and fenestration needs together.",
               },
               {
                 num: "02",
                 title: "DESIGN & DETAIL",
-                desc: "Layouts, materials and lighting are developed together, with clear drawings and 3D visuals.",
+                desc: "Tailored layouts, material palettes, 3D visuals, and working drawings for hospitality, residential, education, and commercial projects.",
               },
               {
                 num: "03",
                 title: "BUILD & EXECUTE",
-                desc: "Our team manages vendors, timelines and quality on site, so the design you approved is the one built.",
+                desc: "One dedicated team oversees civil execution, Aluminium & uPVC systems, façade glazing, and custom millwork with strict quality control.",
               },
               {
                 num: "04",
-                title: "HANDOVER & CARE",
-                desc: "A snag-free handover, followed by support long after the last piece of furniture arrives.",
+                title: "45-DAY HANDOVER",
+                desc: "Snag-free turnkey delivery — with residential projects typically completed in around 45 days and backed by ongoing support.",
               },
             ].map((step) => (
               <div key={step.num} className="border-t border-[#e2dcd4] pt-4 sm:pt-5 lg:pt-6">
@@ -234,14 +264,14 @@ export default function AboutPage() {
 
           {/* Mobile 2-column staggered masonry layout (matching phone mockup) */}
           <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:hidden">
-            {/* Column 1: Hotels & Commercial */}
+            {/* Column 1: Hospitality & Education */}
             <div className="flex flex-col gap-7 sm:gap-8">
-              {/* HOTELS */}
+              {/* HOSPITALITY */}
               <div className="group">
                 <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
                   <Image
-                    src="/images/sector-hotels.jpg"
-                    alt="Hotels"
+                    src="/Work/projects/golden-orchid-suite/01.jpg"
+                    alt="Hospitality"
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="50vw"
@@ -249,47 +279,11 @@ export default function AboutPage() {
                 </div>
                 <div className="mt-2.5 sm:mt-3">
                   <h3 className="font-bodoni font-normal text-sm sm:text-base uppercase tracking-wider text-[#1c1815]">
-                    HOTELS
+                    HOSPITALITY
                   </h3>
-                </div>
-              </div>
-
-              {/* COMMERCIAL */}
-              <div className="group">
-                <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
-                  <Image
-                    src="/images/sector-commercial.jpg"
-                    alt="Commercial"
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="50vw"
-                  />
-                </div>
-                <div className="mt-2.5 sm:mt-3">
-                  <h3 className="font-bodoni font-normal text-sm sm:text-base uppercase tracking-wider text-[#1c1815]">
-                    COMMERCIAL
-                  </h3>
-                </div>
-              </div>
-            </div>
-
-            {/* Column 2: Residential & Education (Staggered down ~70px matching reference) */}
-            <div className="flex flex-col gap-7 sm:gap-8 pt-14 sm:pt-20">
-              {/* RESIDENTIAL */}
-              <div className="group">
-                <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
-                  <Image
-                    src="/images/sector-residential.jpg"
-                    alt="Residential"
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="50vw"
-                  />
-                </div>
-                <div className="mt-2.5 sm:mt-3">
-                  <h3 className="font-bodoni font-normal text-sm sm:text-base uppercase tracking-wider text-[#1c1815]">
-                    RESIDENTIAL
-                  </h3>
+                  <p className="text-[11px] text-[#5a524a] mt-0.5 leading-snug">
+                    Suites, lounges &amp; turnkey joinery
+                  </p>
                 </div>
               </div>
 
@@ -297,7 +291,7 @@ export default function AboutPage() {
               <div className="group">
                 <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
                   <Image
-                    src="/images/sector-education.jpg"
+                    src="/Work/education/e1.webp"
                     alt="Education"
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -308,36 +302,88 @@ export default function AboutPage() {
                   <h3 className="font-bodoni font-normal text-sm sm:text-base uppercase tracking-wider text-[#1c1815]">
                     EDUCATION
                   </h3>
+                  <p className="text-[11px] text-[#5a524a] mt-0.5 leading-snug">
+                    Campuses, classrooms &amp; acoustics
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Column 2: Residential & Commercial (Staggered down ~70px matching reference) */}
+            <div className="flex flex-col gap-7 sm:gap-8 pt-14 sm:pt-20">
+              {/* RESIDENTIAL */}
+              <div className="group">
+                <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
+                  <Image
+                    src="/Work/resedential/r12.webp"
+                    alt="Residential"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="50vw"
+                  />
+                </div>
+                <div className="mt-2.5 sm:mt-3">
+                  <h3 className="font-bodoni font-normal text-sm sm:text-base uppercase tracking-wider text-[#1c1815]">
+                    RESIDENTIAL
+                  </h3>
+                  <p className="text-[11px] text-[#5a524a] mt-0.5 leading-snug">
+                    45-day homes &amp; custom furniture
+                  </p>
+                </div>
+              </div>
+
+              {/* COMMERCIAL */}
+              <div className="group">
+                <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
+                  <Image
+                    src="/Work/commercial/7.webp"
+                    alt="Commercial"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="50vw"
+                  />
+                </div>
+                <div className="mt-2.5 sm:mt-3">
+                  <h3 className="font-bodoni font-normal text-sm sm:text-base uppercase tracking-wider text-[#1c1815]">
+                    COMMERCIAL
+                  </h3>
+                  <p className="text-[11px] text-[#5a524a] mt-0.5 leading-snug">
+                    Workplaces, retail &amp; fa&ccedil;ade glazing
+                  </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Desktop 4-column row (Locked) */}
+          {/* Desktop 4-column row */}
           <div className="hidden lg:grid lg:grid-cols-4 gap-8 flex-1 items-start">
             {[
               {
-                title: "HOTELS",
+                title: "HOSPITALITY",
                 num: "01",
-                img: "/images/sector-hotels.jpg",
+                scope: "Turnkey suites, lobbies & bespoke hospitality millwork",
+                img: "/Work/projects/golden-orchid-suite/01.jpg",
                 offset: false,
               },
               {
                 title: "RESIDENTIAL",
                 num: "02",
-                img: "/images/sector-residential.jpg",
+                scope: "45-day turnkey homes, modular cabinetry & custom furniture",
+                img: "/Work/resedential/r12.webp",
                 offset: true,
               },
               {
-                title: "COMMERCIAL",
+                title: "EDUCATION",
                 num: "03",
-                img: "/images/sector-commercial.jpg",
+                scope: "Daylight classrooms, studios & durable learning environments",
+                img: "/Work/education/e1.webp",
                 offset: false,
               },
               {
-                title: "EDUCATION",
+                title: "COMMERCIAL",
                 num: "04",
-                img: "/images/sector-education.jpg",
+                scope: "Workplaces, acoustic cabins & architectural fa\u00e7ade systems",
+                img: "/Work/commercial/7.webp",
                 offset: true,
               },
             ].map((sector) => (
@@ -364,8 +410,148 @@ export default function AboutPage() {
                     {sector.num}
                   </span>
                 </div>
+                <p className="text-xs text-[#5a524a] font-normal mt-1.5 leading-relaxed">
+                  {sector.scope}
+                </p>
               </div>
             ))}
+          </div>
+
+          {/* All Services Scope Strip inside What We Design */}
+          <div className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-[#e2dcd4]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#786f66] font-semibold block mb-2">
+                  COMPLETE SERVICE SUITE
+                </span>
+                <p className="text-xs sm:text-[13px] text-[#2a2521] max-w-2xl">
+                  Every sector above is supported end-to-end by our full in-house
+                  interior, custom furniture, and fenestration capabilities.
+                </p>
+              </div>
+              <Link
+                href="/services"
+                className="editorial-link font-medium text-[#1c1815] pb-1 border-b border-[#1c1815] inline-flex items-center gap-4 text-xs tracking-[0.18em] uppercase hover:text-[#5c5248] transition-colors self-start sm:self-auto"
+              >
+                <span>EXPLORE ALL SERVICES</span>
+                <span>&rarr;</span>
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {[
+                {
+                  num: "01",
+                  title: "RESIDENTIAL INTERIORS",
+                  desc: "Complete home interiors crafted and handed over in around 45 days.",
+                },
+                {
+                  num: "02",
+                  title: "HOSPITALITY INTERIORS",
+                  desc: "Hotel rooms, suites, dining lounges, and durable hospitality joinery.",
+                },
+                {
+                  num: "03",
+                  title: "COMMERCIAL & EDUCATION",
+                  desc: "Ergonomic workplaces, acoustic cabins, and collaborative campuses.",
+                },
+                {
+                  num: "04",
+                  title: "ALUMINIUM & UPVC SYSTEMS",
+                  desc: "Thermal and acoustic window and door systems engineered for precision.",
+                },
+                {
+                  num: "05",
+                  title: "FA\u00c7ADE GLAZING",
+                  desc: "Architectural glass envelopes and skylights with Altech Enterprises.",
+                },
+                {
+                  num: "06",
+                  title: "CUSTOM FURNITURE & TURNKEY",
+                  desc: "Factory-built furniture, bespoke interior & main doors, wardrobes, and single-team execution.",
+                },
+              ].map((srv) => (
+                <div
+                  key={srv.num}
+                  className="border-t border-[#e8e2d8] pt-4 flex items-start gap-4"
+                >
+                  <span className="text-xs font-mono font-semibold text-[#786f66] pt-0.5">
+                    {srv.num}
+                  </span>
+                  <div>
+                    <h4 className="font-bodoni text-base uppercase tracking-wider text-[#1c1815] mb-1">
+                      {srv.title}
+                    </h4>
+                    <p className="text-xs text-[#4a423b] leading-relaxed">
+                      {srv.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TRUSTED BRANDS SECTION */}
+      <TrustedBrands />
+
+      {/* RECOGNITION & AWARD SECTION */}
+      <section className="w-full bg-[#faf8f5] border-b border-[#e8e2d8]">
+        <div className="w-full max-w-[1720px] mx-auto py-14 sm:py-20 lg:py-24 px-6 sm:px-10 lg:px-12 xl:px-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
+            {/* Left: Editorial Copy */}
+            <div className="lg:col-span-5">
+              <span className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#786f66] font-semibold block mb-3 sm:mb-4">
+                RECOGNITION
+              </span>
+              <h2 className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3.2rem] tracking-tight leading-[1.12] uppercase text-[#1c1815] mb-5 sm:mb-6">
+                <span className="block">AWARD OF</span>
+                <span className="inline-flex items-baseline mt-1 sm:mt-2">
+                  <span className="swash text-[1.12em] leading-none inline-block -mr-1">
+                    E
+                  </span>
+                  <span>XCELLENCE</span>
+                </span>
+              </h2>
+              <p className="text-xs sm:text-[13px] text-[#2a2521] font-normal leading-relaxed mb-6 sm:mb-8 max-w-lg">
+                Honored at The Times of India &mdash; ET Achievers for
+                Excellence in Innovative Commercial Interior Design across
+                Workplace, Hospitality, Retail &amp; Educational Projects.
+              </p>
+
+              <div className="grid grid-cols-2 gap-4 sm:gap-6 border-t border-[#e2dcd4] pt-5 sm:pt-6">
+                <div>
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#786f66] font-medium block mb-1">
+                    TURNKEY DELIVERY
+                  </span>
+                  <p className="text-xs text-[#1c1815]">
+                    Aluminium &amp; fa&ccedil;ade systems with custom furniture
+                  </p>
+                </div>
+                <div>
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#786f66] font-medium block mb-1">
+                    ET ACHIEVERS
+                  </span>
+                  <p className="text-xs text-[#1c1815]">
+                    Recognized excellence &amp; commitment since 2010
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Award Banner Frame */}
+            <div className="lg:col-span-7">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#e2dcd4] bg-white shadow-sm">
+                <Image
+                  src="/images/award-et-achievers.jpg"
+                  alt="Voomet Design — ET Achievers Award of Excellence"
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -375,7 +561,7 @@ export default function AboutPage() {
         {/* Background Image with warm architectural espresso overlay */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/services-new-bg.jpg"
+            src="/Work/projects/rosetta-option/04.jpg"
             alt="Fenestration Architectural Background"
             fill
             className="object-cover object-center"
@@ -401,17 +587,17 @@ export default function AboutPage() {
                 <span className="block mt-2.5 sm:mt-3.5">DONE WITH PRECISION</span>
               </h2>
               <p className="text-xs sm:text-[13px] text-[#ded7ce] font-normal leading-relaxed mb-8 max-w-lg">
-                Windows, doors and façades shape how a space feels. Working with
-                associate company Altech Enterprises, we plan fenestration
-                alongside the interiors, so light, ventilation and finish are
-                resolved together.
+                Windows, doors, and architectural glass define how a space feels.
+                Alongside associate partner Altech Enterprises, we engineer
+                Aluminium Systems, uPVC Systems, and Façade Glazing integrated
+                with your interiors.
               </p>
               <div>
                 <Link
-                  href="/contact"
+                  href="/services#service-inquiry"
                   className="editorial-link font-medium text-white pb-1.5 border-b border-white hover:text-amber-100 transition-colors inline-flex items-center gap-6 text-xs sm:text-[13px] tracking-wider uppercase"
                 >
-                  <span>GET IN TOUCH</span>
+                  <span>EXPLORE FENESTRATION</span>
                   <span>&rarr;</span>
                 </Link>
               </div>
@@ -425,7 +611,7 @@ export default function AboutPage() {
                 </span>
                 <div className="relative aspect-[1.15] overflow-hidden mb-6 bg-[#f5f2eb]">
                   <Image
-                    src="/images/fenestration-partner.jpg"
+                    src="/Work/projects/golden-orchid-suite/04.jpg"
                     alt="Fenestration Systems"
                     fill
                     className="object-cover"
@@ -433,7 +619,8 @@ export default function AboutPage() {
                   />
                 </div>
                 <p className="text-xs sm:text-[13px] text-[#4a423b] font-normal leading-relaxed mb-6">
-                  Windows and façade systems, planned with our interiors team.
+                  Aluminium Systems, uPVC Systems &amp; Façade Glazing engineered
+                  alongside our interiors team.
                 </p>
                 <h4 className="font-bodoni text-lg sm:text-xl tracking-wider uppercase font-medium text-[#1c1815]">
                   ALTECH ENTERPRISES

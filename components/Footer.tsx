@@ -87,18 +87,25 @@ export default function Footer() {
             </h4>
             <div className="space-y-2.5 sm:space-y-3 text-xs tracking-wider uppercase font-medium text-[#2d2621]">
               <p className="leading-relaxed">
-                BENGALURU, KARNATAKA,
+                5TH FLOOR, AFFINITY AKASH,
                 <br />
-                INDIA
+                AVALAHALLI VILLAGE, YELAHANKA HOBLI,
+                <br />
+                BANGALORE - 560064.
               </p>
               <p>
-                <a href="mailto:hello@voometdesign.com" className="hover:text-black transition-colors">
-                  HELLO@VOOMETDESIGN.COM
+                <a href="mailto:business@voometdesign.com" className="hover:text-black transition-colors">
+                  BUSINESS@VOOMETDESIGN.COM
                 </a>
               </p>
               <p>
-                <a href="tel:+918041234567" className="hover:text-black transition-colors">
-                  +91 (0) 80 4123 4567
+                <a
+                  href="https://wa.me/919845014279"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-black transition-colors"
+                >
+                  +91 98450 14279
                 </a>
               </p>
             </div>

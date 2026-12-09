@@ -16,13 +16,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   background-color: #ffffff;
   color: #1a1614;
 }
 
 body {
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #ffffff;
   color: #1a1614;
   -webkit-font-smoothing: antialiased;
@@ -115,4 +116,20 @@ h4.font-bodoni {
 
 .editorial-link:hover {
   opacity: 0.7;
+}
+
+/* Seamless Hero Crossfade (Zero dip / zero flash) */
+@keyframes heroCrossfade {
+  0% {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-slide-fade {
+  animation: heroCrossfade 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
