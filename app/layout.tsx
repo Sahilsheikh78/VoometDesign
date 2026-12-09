@@ -1,3 +1,10 @@
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import type { Metadata } from "next";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
@@ -7,6 +14,14 @@ export const metadata: Metadata = {
   title: "Voomet Design | Turnkey Interior Design & Fenestration Studio · Bangalore",
   description:
     "Established in 2010, Voomet Design is a Bangalore-based turnkey interior design and fenestration studio delivering residential, hospitality, education, and commercial interiors with Aluminium & uPVC systems, façade glazing, and custom furniture.",
+  authors: [
+    {
+      name: "Sahil Sheikh",
+      url: "https://www.instagram.com/sahil_sheikh78",
+    },
+  ],
+  creator: "Sahil Sheikh",
+  publisher: "Voomet Design",
   icons: {
     icon: "/logo/logo-dark.png",
   },

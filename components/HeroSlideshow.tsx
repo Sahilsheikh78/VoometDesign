@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import React, { useEffect, useState } from "react";
 
 export interface HeroSlideImage {

@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import React, { useEffect, useState, useRef } from "react";
 
 export default function HeroGlow() {
@@ -52,7 +59,7 @@ export default function HeroGlow() {
   const glowOpacity = isScrolling ? 0.38 : 0.28;
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-15 overflow-hidden mix-blend-screen">
+    <div className="absolute inset-0 pointer-events-none z-[5] overflow-hidden mix-blend-screen">
       {/* Seamless ambient warm light with 6-stage exponential falloff */}
       <div
         className="absolute inset-0 transition-opacity duration-300"

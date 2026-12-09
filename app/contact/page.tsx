@@ -1,10 +1,19 @@
 "use client";
 
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroGlow from "@/components/HeroGlow";
 import HeroSlideshow, { HeroSlideImage } from "@/components/HeroSlideshow";
 
 const CONTACT_HERO_IMAGES: HeroSlideImage[] = [
@@ -73,6 +82,8 @@ export default function ContactPage() {
           <div className="absolute inset-0 z-10 pointer-events-none bg-[#140f0c]/45" />
           <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#140f0c]/85 via-transparent to-[#140f0c]/45" />
         </div>
+
+        <HeroGlow />
 
         <div className="relative z-10 w-full max-w-[1720px] mx-auto flex flex-col justify-end">
           <span className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#ded7ce] font-medium block mb-4 sm:mb-6 drop-shadow-sm">
@@ -338,7 +349,7 @@ export default function ContactPage() {
             <span className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#786f66] font-semibold block mb-4">
               FAQ
             </span>
-            <h2 className="font-bodoni font-normal text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05] uppercase text-[#1c1815]">
+            <h2 className="font-bodoni font-normal text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05] uppercase text-[#1c1815] mb-6">
               <span className="inline-flex items-baseline">
                 <span className="swash text-[1.12em] leading-none inline-block mr-2 sm:mr-3">
                   G
@@ -348,6 +359,13 @@ export default function ContactPage() {
               <br />
               <span className="block mt-2 sm:mt-3">KNOW</span>
             </h2>
+            <Link
+              href="/faq"
+              className="editorial-link text-xs tracking-[0.2em] uppercase font-semibold text-[#1c1815] pb-1 border-b border-[#1c1815] hover:text-[#5c5248] transition-colors inline-flex items-center"
+            >
+              <span>VIEW ALL FAQS</span>
+              <span className="ml-4">&rarr;</span>
+            </Link>
           </div>
 
           <div className="lg:col-span-8 divide-y divide-[#e8e2d8] border-t border-b border-[#e8e2d8]">

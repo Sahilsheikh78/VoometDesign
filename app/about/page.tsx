@@ -1,10 +1,19 @@
 "use client";
 
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AnimatedCounter from "@/components/AnimatedCounter";
+import HeroGlow from "@/components/HeroGlow";
 import HeroSlideshow, { HeroSlideImage } from "@/components/HeroSlideshow";
 import TrustedBrands from "@/components/TrustedBrands";
 
@@ -42,6 +51,8 @@ export default function AboutPage() {
           />
           <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/80 via-black/35 to-black/45" />
         </div>
+
+        <HeroGlow />
 
         <div className="relative z-10 w-full max-w-[1440px] mx-auto flex-1 flex flex-col justify-between lg:justify-end">
           {/* Middle: Heading vertically centered on mobile matching reference */}
@@ -135,9 +146,12 @@ export default function AboutPage() {
               {/* 4 Metrics: 2010, 45, 04, 01 */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 lg:gap-8 pb-1">
                 <div>
-                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
-                    2010
-                  </span>
+                  <AnimatedCounter
+                    target={2010}
+                    start={1960}
+                    durationMs={1700}
+                    className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none"
+                  />
                   <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
                     Established in Bangalore,
                     <br />
@@ -145,9 +159,12 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div>
-                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
-                    45
-                  </span>
+                  <AnimatedCounter
+                    target={45}
+                    start={0}
+                    durationMs={1500}
+                    className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none"
+                  />
                   <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
                     Days typical turnkey
                     <br />
@@ -155,9 +172,13 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div>
-                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
-                    04
-                  </span>
+                  <AnimatedCounter
+                    target={4}
+                    start={0}
+                    padLength={2}
+                    durationMs={1300}
+                    className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none"
+                  />
                   <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
                     Sectors: hospitality, residential,
                     <br />
@@ -165,9 +186,13 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div>
-                  <span className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none">
-                    01
-                  </span>
+                  <AnimatedCounter
+                    target={1}
+                    start={0}
+                    padLength={2}
+                    durationMs={1100}
+                    className="font-bodoni font-normal text-3xl sm:text-4xl lg:text-[2.8rem] xl:text-[3.2rem] text-[#1c1815] block mb-1.5 leading-none"
+                  />
                   <p className="text-[10px] sm:text-xs font-normal text-[#4a423b] leading-tight sm:leading-snug">
                     Single team from design
                     <br />

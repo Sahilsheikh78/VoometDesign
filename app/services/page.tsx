@@ -1,9 +1,17 @@
 "use client";
 
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import React, { useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroGlow from "@/components/HeroGlow";
 import HeroSlideshow, { HeroSlideImage } from "@/components/HeroSlideshow";
 
 const SERVICES_HERO_IMAGES: HeroSlideImage[] = [
@@ -198,6 +206,8 @@ export default function ServicesPage() {
           <div className="absolute inset-0 z-10 pointer-events-none bg-[#140f0c]/45" />
           <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#140f0c]/85 via-transparent to-[#140f0c]/45" />
         </div>
+
+        <HeroGlow />
 
         <div className="relative z-10 w-full max-w-[1720px] mx-auto flex-1 flex flex-col justify-between lg:justify-end">
           {/* Middle: Heading vertically centered on mobile matching reference */}

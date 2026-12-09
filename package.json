@@ -1,16 +1,24 @@
 {
   "name": "voomet-design-preview",
   "version": "1.0.0",
-  "description": "",
+  "description": "Voomet Design — Turnkey Interior Design & Fenestration Studio (Est. 2010, Bangalore). Designed & Developed by Sahil Sheikh (WhatsApp: +91 9264920211).",
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "voomet-design",
+    "turnkey-interiors",
+    "fenestration",
+    "bangalore"
+  ],
+  "author": {
+    "name": "Sahil Sheikh",
+    "url": "https://www.instagram.com/sahil_sheikh78"
+  },
+  "license": "All Rights Reserved",
   "dependencies": {
     "@types/three": "^0.187.0",
     "clsx": "^2.1.1",

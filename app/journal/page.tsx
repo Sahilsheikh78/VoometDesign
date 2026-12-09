@@ -1,10 +1,18 @@
 "use client";
 
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroGlow from "@/components/HeroGlow";
 import HeroSlideshow, { HeroSlideImage } from "@/components/HeroSlideshow";
 
 const JOURNAL_HERO_IMAGES: HeroSlideImage[] = [
@@ -128,6 +136,8 @@ export default function JournalPage() {
           <div className="absolute inset-0 z-10 pointer-events-none bg-[#140f0c]/45" />
           <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#140f0c]/85 via-transparent to-[#140f0c]/45" />
         </div>
+
+        <HeroGlow />
 
         <div className="relative z-10 w-full max-w-[1720px] mx-auto flex flex-col justify-end">
           <span className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#ded7ce] font-medium block mb-4 sm:mb-6 drop-shadow-sm">

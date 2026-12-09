@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -75,11 +82,11 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
-        {/* Slender, crisp luxury navbar with exact 48px height matching mockup */}
-        <div className="w-full flex items-stretch h-[48px] border-b border-white/15">
+        {/* Slender, crisp luxury navbar */}
+        <div className="w-full flex items-stretch h-[54px] md:h-[58px] border-b border-white/15">
           {/* Left: VOOMET Design Logo (vertical divider only on desktop) */}
           <div className="flex items-center px-5 sm:px-10 md:border-r md:border-white/15">
-            <Link href="/" className="relative block w-28 md:w-32 h-6 flex-shrink-0">
+            <Link href="/" className="relative block w-36 sm:w-40 md:w-44 h-8 md:h-9 flex-shrink-0">
               <Image
                 src="/logo/logo-white.png"
                 alt="VOOMET Design"
@@ -166,7 +173,7 @@ export default function Navbar() {
           >
             {/* Top Bar with Logo & Thin Geometric Close Button */}
             <div className="flex items-center justify-between pb-4 border-b border-[#2d231c]">
-              <div className="relative w-32 sm:w-36 h-8">
+              <div className="relative w-40 sm:w-44 h-10">
                 <Image
                   src="/logo/logo-white.png"
                   alt="VOOMET Design"

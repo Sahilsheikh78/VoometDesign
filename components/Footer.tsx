@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -46,6 +53,11 @@ export default function Footer() {
               <li>
                 <Link href="/journal" className="text-[#2d2621] hover:text-black transition-colors">
                   JOURNAL
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="text-[#2d2621] hover:text-black transition-colors">
+                  FAQ
                 </Link>
               </li>
             </ul>
@@ -129,6 +141,44 @@ export default function Footer() {
           ))}
         </div>
       </Link>
+
+      {/* Bottom Legal & Credit Bar */}
+      <div className="w-full border-t border-[#d8d0c3] bg-[#eae5dc]">
+        <div className="w-full max-w-[1720px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-[#4a423b] tracking-wide">
+          <p>&copy; 2026 VoometDesign. All Rights Reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+            <Link
+              href="/privacy"
+              className="hover:text-[#1c1714] transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-[#8e8170]">&bull;</span>
+            <Link
+              href="/terms"
+              className="hover:text-[#1c1714] transition-colors"
+            >
+              Terms &amp; Conditions
+            </Link>
+            <span className="text-[#8e8170]">&bull;</span>
+            <Link
+              href="/faq"
+              className="hover:text-[#1c1714] transition-colors"
+            >
+              FAQ
+            </Link>
+            <span className="text-[#8e8170]">&bull;</span>
+            <a
+              href="https://www.instagram.com/sahil_sheikh78"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#1c1714] transition-colors font-medium text-[#2d2621]"
+            >
+              By Sahil Sheikh
+            </a>
+          </div>
+        </div>
+      </div>
     </footer>
   );
 }

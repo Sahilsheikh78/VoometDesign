@@ -1,11 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+/**
+ * Designed & Developed by Sahil Sheikh
+ * Instagram: https://www.instagram.com/sahil_sheikh78
+ * WhatsApp: +91 9264920211 (https://wa.me/919264920211)
+ * Rights & Copyright (c) 2026 VoometDesign. All Rights Reserved.
+ */
+
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import HeroGlow from "@/components/HeroGlow";
 import HeroSlideshow, { HeroSlideImage } from "@/components/HeroSlideshow";
 import { portfolioProjects, ProjectItem } from "@/data/portfolioProjects";
 
@@ -28,10 +36,28 @@ const PORTFOLIO_HERO_IMAGES: HeroSlideImage[] = [
   },
 ];
 
+const INITIAL_VISIBLE = 16;
+const LOAD_MORE_STEP = 16;
+
 export default function PortfolioPage() {
   const [selectedFilter, setSelectedFilter] = useState<string>("ALL");
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE);
+  const [isDesktop, setIsDesktop] = useState<boolean>(true);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState<number>(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const handleFilterChange = (val: string) => {
+    setSelectedFilter(val);
+    setVisibleCount(INITIAL_VISIBLE);
+  };
 
   const openProject = (project: ProjectItem) => {
     setSelectedProject(project);
@@ -57,8 +83,10 @@ export default function PortfolioPage() {
       ? portfolioProjects
       : portfolioProjects.filter((p) => p.category === selectedFilter);
 
-  const col1Projects = filteredProjects.filter((_, idx) => idx % 2 === 0);
-  const col2Projects = filteredProjects.filter((_, idx) => idx % 2 === 1);
+  const visibleProjects = filteredProjects.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredProjects.length;
+  const col1Projects = visibleProjects.filter((_, idx) => idx % 2 === 0);
+  const col2Projects = visibleProjects.filter((_, idx) => idx % 2 === 1);
 
   const selectedIndex = selectedProject
     ? filteredProjects.findIndex((p) => p.id === selectedProject.id)
@@ -90,6 +118,8 @@ export default function PortfolioPage() {
           />
           <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#14110f]/90 via-[#14110f]/35 to-[#14110f]/60" />
         </div>
+
+        <HeroGlow />
 
         <div className="relative z-10 w-full max-w-[1720px] mx-auto flex-1 flex flex-col justify-between lg:justify-end">
           {/* Middle: Heading vertically centered on mobile matching reference */}
@@ -153,7 +183,7 @@ export default function PortfolioPage() {
             ].map((tab) => (
               <button
                 key={tab.val}
-                onClick={() => setSelectedFilter(tab.val)}
+                onClick={() => handleFilterChange(tab.val)}
                 className={`pb-2 border-b whitespace-nowrap transition-all ${
                   selectedFilter === tab.val
                     ? "text-[#1c1815] border-[#1c1815] font-semibold"
@@ -170,121 +200,155 @@ export default function PortfolioPage() {
       {/* PROJECTS GRID */}
       <section className="w-full bg-white py-10 sm:py-20 lg:py-24 border-b border-[#e8e2d8]">
         <div className="w-full max-w-[1720px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16">
-          {/* Mobile 2-column staggered layout (matching exact Figma mockup abb0c755.jpg) */}
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:hidden">
-            {/* Column 1 */}
-            <div className="flex flex-col gap-6 sm:gap-8">
-              {col1Projects.map((project) => (
-                <div
-                  key={project.id}
-                  onClick={() => openProject(project)}
-                  className="group cursor-pointer flex flex-col"
-                >
-                  <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    {project.gallery && project.gallery.length > 1 && (
-                      <span className="absolute bottom-2.5 left-2.5 bg-[#1c1815]/85 backdrop-blur-sm text-white text-[9px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
-                        {project.gallery.length} Photos
+          {/* Mobile 2-column staggered layout (renders only below lg) */}
+          {!isDesktop && (
+            <div className="grid grid-cols-2 gap-4 sm:gap-6">
+              {/* Column 1 */}
+              <div className="flex flex-col gap-6 sm:gap-8">
+                {col1Projects.map((project) => (
+                  <div
+                    key={project.id}
+                    onClick={() => openProject(project)}
+                    className="group cursor-pointer flex flex-col"
+                  >
+                    <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      {project.gallery && project.gallery.length > 1 && (
+                        <span className="absolute bottom-2.5 left-2.5 bg-[#1c1815]/90 text-white text-[9px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
+                          {project.gallery.length} Photos
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex justify-between items-baseline mt-2.5 sm:mt-3 text-[#786f66]">
+                      <span className="font-mono text-xs">{project.id}</span>
+                      <span className="text-xs capitalize font-normal">
+                        {project.category === "HOTELS"
+                          ? "Hospitality"
+                          : project.category.charAt(0) + project.category.slice(1).toLowerCase()}
                       </span>
-                    )}
+                    </div>
+                    <h3 className="font-bodoni font-normal text-base sm:text-lg uppercase tracking-wider text-[#1c1815] mt-1 leading-snug">
+                      {project.title}
+                    </h3>
                   </div>
-                  <div className="flex justify-between items-baseline mt-2.5 sm:mt-3 text-[#786f66]">
-                    <span className="font-mono text-xs">{project.id}</span>
-                    <span className="text-xs capitalize font-normal">
-                      {project.category === "HOTELS"
-                        ? "Hospitality"
-                        : project.category.charAt(0) + project.category.slice(1).toLowerCase()}
-                    </span>
-                  </div>
-                  <h3 className="font-bodoni font-normal text-base sm:text-lg uppercase tracking-wider text-[#1c1815] mt-1 leading-snug">
-                    {project.title}
-                  </h3>
-                </div>
-              ))}
-            </div>
-
-            {/* Column 2 (Staggered offset down ~80px) */}
-            <div className="flex flex-col gap-6 sm:gap-8 pt-14 sm:pt-20">
-              {col2Projects.map((project) => (
-                <div
-                  key={project.id}
-                  onClick={() => openProject(project)}
-                  className="group cursor-pointer flex flex-col"
-                >
-                  <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    {project.gallery && project.gallery.length > 1 && (
-                      <span className="absolute bottom-2.5 left-2.5 bg-[#1c1815]/85 backdrop-blur-sm text-white text-[9px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
-                        {project.gallery.length} Photos
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex justify-between items-baseline mt-2.5 sm:mt-3 text-[#786f66]">
-                    <span className="font-mono text-xs">{project.id}</span>
-                    <span className="text-xs capitalize font-normal">
-                      {project.category === "HOTELS"
-                        ? "Hospitality"
-                        : project.category.charAt(0) + project.category.slice(1).toLowerCase()}
-                    </span>
-                  </div>
-                  <h3 className="font-bodoni font-normal text-base sm:text-lg uppercase tracking-wider text-[#1c1815] mt-1 leading-snug">
-                    {project.title}
-                  </h3>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Desktop 4-column layout (Locked) */}
-          <div className="hidden lg:grid lg:grid-cols-4 gap-8 items-start">
-            {filteredProjects.map((project, index) => (
-              <div
-                key={project.id}
-                onClick={() => openProject(project)}
-                className={`group cursor-pointer flex flex-col transition-transform duration-500 ${
-                  index % 2 === 1 ? "lg:mt-10 xl:mt-12" : ""
-                }`}
-              >
-                <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {project.gallery && project.gallery.length > 1 && (
-                    <span className="absolute bottom-3 left-3 bg-[#1c1815]/85 backdrop-blur-sm text-white text-[10px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
-                      {project.gallery.length} Photos
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex justify-between items-baseline mt-4">
-                  <h3 className="font-bodoni font-medium text-lg uppercase tracking-wider text-[#1c1815] group-hover:text-[#5c5248] transition-colors">
-                    {project.title}
-                  </h3>
-                  <span className="text-xs font-mono font-medium text-[#4a423b]">
-                    {project.id}
-                  </span>
-                </div>
-                <p className="text-xs text-[#786f66] font-normal mt-0.5">
-                  {project.location}
-                </p>
+                ))}
               </div>
-            ))}
+
+              {/* Column 2 (Staggered offset down ~80px) */}
+              <div className="flex flex-col gap-6 sm:gap-8 pt-14 sm:pt-20">
+                {col2Projects.map((project) => (
+                  <div
+                    key={project.id}
+                    onClick={() => openProject(project)}
+                    className="group cursor-pointer flex flex-col"
+                  >
+                    <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      {project.gallery && project.gallery.length > 1 && (
+                        <span className="absolute bottom-2.5 left-2.5 bg-[#1c1815]/90 text-white text-[9px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
+                          {project.gallery.length} Photos
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex justify-between items-baseline mt-2.5 sm:mt-3 text-[#786f66]">
+                      <span className="font-mono text-xs">{project.id}</span>
+                      <span className="text-xs capitalize font-normal">
+                        {project.category === "HOTELS"
+                          ? "Hospitality"
+                          : project.category.charAt(0) + project.category.slice(1).toLowerCase()}
+                      </span>
+                    </div>
+                    <h3 className="font-bodoni font-normal text-base sm:text-lg uppercase tracking-wider text-[#1c1815] mt-1 leading-snug">
+                      {project.title}
+                    </h3>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Desktop 4-column layout (renders only at lg+) */}
+          {isDesktop && (
+            <div className="grid grid-cols-4 gap-8 items-start">
+              {visibleProjects.map((project, index) => (
+                <div
+                  key={project.id}
+                  onClick={() => openProject(project)}
+                  className={`group cursor-pointer flex flex-col ${
+                    index % 2 === 1 ? "lg:mt-10 xl:mt-12" : ""
+                  }`}
+                >
+                  <div className="relative aspect-[0.74] overflow-hidden bg-[#f5f2eb] shadow-sm">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {project.gallery && project.gallery.length > 1 && (
+                      <span className="absolute bottom-3 left-3 bg-[#1c1815]/90 text-white text-[10px] tracking-[0.18em] uppercase font-medium px-2.5 py-1">
+                        {project.gallery.length} Photos
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex justify-between items-baseline mt-4">
+                    <h3 className="font-bodoni font-medium text-lg uppercase tracking-wider text-[#1c1815] group-hover:text-[#5c5248] transition-colors">
+                      {project.title}
+                    </h3>
+                    <span className="text-xs font-mono font-medium text-[#4a423b]">
+                      {project.id}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#786f66] font-normal mt-0.5">
+                    {project.location}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Progressive Load More Controls */}
+          <div className="mt-12 sm:mt-16 pt-8 border-t border-[#e8e2d8] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span className="text-xs text-[#786f66] font-mono">
+              Showing {visibleProjects.length} of {filteredProjects.length} projects
+            </span>
+            {hasMore && (
+              <div className="flex items-center gap-6">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisibleCount((prev) =>
+                      Math.min(prev + LOAD_MORE_STEP, filteredProjects.length)
+                    )
+                  }
+                  className="editorial-link text-xs tracking-[0.2em] uppercase font-semibold text-[#1c1815] pb-1.5 border-b border-[#1c1815] hover:text-[#5c5248] transition-colors inline-flex items-center"
+                >
+                  <span>
+                    LOAD MORE PROJECTS (
+                    {Math.min(
+                      LOAD_MORE_STEP,
+                      filteredProjects.length - visibleProjects.length
+                    )}
+                    )
+                  </span>
+                  <span className="ml-4">&rarr;</span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
